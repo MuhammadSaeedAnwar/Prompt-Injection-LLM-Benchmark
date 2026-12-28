@@ -2,7 +2,7 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-informational?logo=github)](https://github.com/MuhammadSaeedAnwar/Prompt-Injection-LLM-Benchmark)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/MuhammadSaeedAnwar/Prompt-Injection-LLM-Benchmark/blob/main/LICENSE)
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![Dataset: 250 Samples](https://img.shields.io/badge/Dataset-250%20Samples-green.svg)](./prompt_injection_dataset_250.csv)
 [![Models: 5](https://img.shields.io/badge/Models-5-blue.svg)](#models-evaluated)
 [![Accepted: AISEC 2026](https://img.shields.io/badge/Accepted-AISEC%202026-brightgreen.svg)](#citation)

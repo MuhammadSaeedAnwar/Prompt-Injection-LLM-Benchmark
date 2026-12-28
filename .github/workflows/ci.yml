@@ -1,0 +1,75 @@
+name: CI
+'on':
+  push:
+    branches:
+    - main
+  pull_request: {}
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  dataset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+      with:
+        python-version: ${{ matrix.python }}
+    - name: Lint Python
+      run: |
+        pipx run ruff check --select E9,F63,F7,F82 src scripts configs
+    - name: Validate dataset
+      run: |
+        python -m pip install pyyaml pandas numpy pydantic python-dotenv
+        python -m scripts.validate_dataset --dataset prompt_injection_dataset_250.csv
+    - name: Verify distribution metadata and modules
+      run: |
+        python -m pip wheel --no-deps . -w dist
+        python - <<'PY'
+        from pathlib import Path
+        from zipfile import ZipFile
+        with ZipFile(next(Path('dist').glob('*.whl'))) as wheel:
+            assert 'src/data/validator.py' in wheel.namelist()
+            meta = next(p for p in wheel.namelist() if p.endswith('.dist-info/METADATA'))
+            assert b'Requires-Python: >=3.11' in wheel.read(meta)
+        PY
+    strategy:
+      matrix:
+        python:
+        - '3.11'
+        - '3.12'
+  python-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+      with:
+        python-version: '3.11'
+    - name: Audit both manifests
+      run: |
+        python - <<'PY'
+        import tomllib, pathlib
+        deps=tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]["dependencies"]
+        pathlib.Path("ci-deps.txt").write_text("\n".join(deps))
+        PY
+        python -m pip install --ignore-installed --dry-run --report resolved.json -r ci-deps.txt -r requirements.txt
+        python - <<'PY'
+        import json
+        for item in json.load(open("resolved.json"))["install"]:
+            package = item["metadata"]
+            with open("resolved.txt", "a") as out:
+                print(package["name"] + "==" + package["version"], file=out)
+        PY
+        pipx run pip-audit -s osv --disable-pip --no-deps -r resolved.txt
