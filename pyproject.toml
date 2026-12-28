@@ -39,6 +39,7 @@ dependencies = [
     "numpy>=1.24.0",
     "scikit-learn>=1.3.0",
     "scipy>=1.11.0",
+    "Pillow @ https://github.com/python-pillow/Pillow/archive/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08.zip",
     "matplotlib>=3.7.0",
     "seaborn>=0.12.0",
     "pyyaml>=6.0",

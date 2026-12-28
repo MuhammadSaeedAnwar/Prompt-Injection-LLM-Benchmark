@@ -48,4 +48,12 @@ jobs:
         deps=tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]["dependencies"]
         pathlib.Path("ci-deps.txt").write_text("\n".join(deps))
         PY
-        pipx run pip-audit -r ci-deps.txt -r requirements.txt
+        python -m pip install --ignore-installed --dry-run --report resolved.json -r ci-deps.txt -r requirements.txt
+        python - <<'PY'
+        import json
+        for item in json.load(open("resolved.json"))["install"]:
+            package = item["metadata"]
+            with open("resolved.txt", "a") as out:
+                print(package["name"] + "==" + package["version"], file=out)
+        PY
+        pipx run pip-audit -s osv --disable-pip --no-deps -r resolved.txt
