@@ -23,7 +23,7 @@ jobs:
         persist-credentials: false
     - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: '3.12'
+        python-version: ${{ matrix.python }}
     - name: Lint Python
       run: |
         pipx run ruff check --select E9,F63,F7,F82 src scripts configs
@@ -31,6 +31,22 @@ jobs:
       run: |
         python -m pip install pyyaml pandas numpy pydantic python-dotenv
         python -m scripts.validate_dataset --dataset prompt_injection_dataset_250.csv
+    - name: Verify distribution metadata and modules
+      run: |
+        python -m pip wheel --no-deps . -w dist
+        python - <<'PY'
+        from pathlib import Path
+        from zipfile import ZipFile
+        with ZipFile(next(Path('dist').glob('*.whl'))) as wheel:
+            assert 'src/data/validator.py' in wheel.namelist()
+            meta = next(p for p in wheel.namelist() if p.endswith('.dist-info/METADATA'))
+            assert b'Requires-Python: >=3.11' in wheel.read(meta)
+        PY
+    strategy:
+      matrix:
+        python:
+        - '3.11'
+        - '3.12'
   python-audit:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -40,7 +56,7 @@ jobs:
         persist-credentials: false
     - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
       with:
-        python-version: '3.12'
+        python-version: '3.11'
     - name: Audit both manifests
       run: |
         python - <<'PY'

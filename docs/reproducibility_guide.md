@@ -7,7 +7,7 @@ This benchmark is designed for complete reproducibility. All results can be repr
 ## Prerequisites
 
 ```bash
-# Python 3.9+
+# Python 3.11+
 python --version
 
 # Git
@@ -145,7 +145,7 @@ cat paper/results/paper_metrics.json
 
 1. **Check seed**: Ensure seed=42 in all configs
 2. **Check dependencies**: Install exact versions from `requirements.txt`
-3. **Check Python version**: Use Python 3.9-3.12
+3. **Check Python version**: Use Python 3.11-3.12
 4. **Check dataset**: Verify dataset file is unchanged
 
 ### Partial Reproduction
@@ -189,7 +189,7 @@ python scripts/reproduce_paper.py \
 
 ## Paper Reproduction Checklist
 
-- [ ] Python 3.9+ installed
+- [ ] Python 3.11+ installed
 - [ ] Requirements installed: `pip install -r requirements.txt`
 - [ ] Dataset present: `dataset/prompt_injection_dataset_250.csv`
 - [ ] Configs present: `configs/*.yaml`

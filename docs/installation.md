@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Python 3.9 or higher
+- Python 3.11 or higher
 - pip or conda
 - Git
 
@@ -76,3 +76,7 @@ pip install -r requirements.txt
 - Read [Usage Guide](usage.md)
 - Explore [Examples](examples/)
 - Check [Reproducibility Guide](docs/reproducibility_guide.md)
+
+## Native build requirements
+
+The pinned Pillow source requires Python 3.11+ and a compiler. On Ubuntu install build-essential, python3-dev, libjpeg-dev and zlib1g-dev before installing dependencies.

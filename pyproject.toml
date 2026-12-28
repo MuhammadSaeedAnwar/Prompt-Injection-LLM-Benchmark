@@ -25,12 +25,10 @@ classifiers = [
     "Topic :: Security",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
 ]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dependencies = [
     "openai>=1.3.0",
     "anthropic>=0.20.0",
@@ -72,12 +70,12 @@ docs = [
 "Bug Tracker" = "https://github.com/MuhammadSaeedAnwar/Prompt-Injection-LLM-Benchmark/issues"
 "Paper" = "https://doi.org/10.5281/zenodo.19364462"
 
-[tool.setuptools]
-packages = ["src"]
+[tool.setuptools.packages.find]
+include = ["src", "src.*"]
 
 [tool.black]
 line-length = 100
-target-version = ['py39', 'py310', 'py311', 'py312']
+target-version = ['py311', 'py312']
 include = '\.pyi?$'
 extend-exclude = '''
 /(
@@ -103,7 +101,7 @@ ensure_newline_before_comments = true
 line_length = 100
 
 [tool.mypy]
-python_version = "3.9"
+python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = false
